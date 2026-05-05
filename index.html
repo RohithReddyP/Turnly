@@ -1,0 +1,67 @@
+
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Turnly Multi Document Workflow</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+  
+    <h1>Turnly - Review --> Approve Flow</h1>
+  
+    <!-- DOCUMENTS -->
+    <section>
+      <h2>Documents</h2>
+  
+      <input type="text" id="newDocTitle" placeholder="Enter document title">
+      <button onclick="createNewDocument()">+ New Document</button>
+  
+      <div id="docList"></div>
+    </section>
+  
+    <hr>
+  
+    <!-- TEACHER PANEL -->
+    <section>
+      <h2>Teacher Panel</h2>
+  
+      <h3 id="docTitle">No Document Selected</h3>
+  
+      <textarea id="docContent" rows="6" cols="60" placeholder="Write document..."></textarea>
+  
+      <br><br>
+  
+      <button onclick="sendForReview()">Send for Review</button>
+      <button onclick="resubmitDocument()">Resubmit</button>
+  
+      <p>Status: <span id="status">Draft</span></p>
+  
+      <div id="reviewCommentBox" style="display:none;">
+        <p><strong>Reviewer Comment:</strong></p>
+        <p id="reviewComment"></p>
+      </div>
+    </section>
+  
+    <hr>
+  
+    <!-- REVIEWER PANEL -->
+    <section>
+      <h2>Reviewer Panel</h2>
+  
+      <h3>Document Under Review:</h3>
+      <p id="reviewDocContent">No document selected</p>
+  
+      <textarea id="rejectComment" placeholder="Enter rejection comment..."></textarea>
+  
+      <br><br>
+  
+      <button onclick="approveDocument()">Approve</button>
+      <button onclick="rejectDocument()">Reject</button>
+    </section>
+  
+    <script src="app.js"></script>
+  
+  </body>
+  </html>
